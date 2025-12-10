@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radko-Farm | صيدلية رادكو فارم - El-Ashryn, Egypt</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%234CAF50%22>💊</text></svg>">
+</head>
+<body class="rtl">
+    <!-- Прелоадер -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="pill-spinner">
+                <div class="pill"></div>
+                <div class="pill"></div>
+                <div class="pill"></div>
+            </div>
+            <h2 class="preloader-text" data-lang="ar">Radko-Farm <span>جاري تحميل الصيدلية الرقمية...</span></h2>
+            <h2 class="preloader-text" data-lang="en" style="display:none;">Radko-Farm <span>Loading digital pharmacy...</span></h2>
+            <h2 class="preloader-text" data-lang="ru" style="display:none;">Radko-Farm <span>Загрузка цифровой аптеки...</span></h2>
+        </div>
+    </div>
+
+    <!-- Кнопка быстрого вызова -->
+    <div class="quick-contact">
+        <a href="tel:+201275929754" class="call-btn">
+            <i class="fas fa-phone-alt"></i> +20 127 592 9754
+        </a>
+        <button class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Языковой переключатель -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="ar">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDEyQzIyIDE3LjUyMjggMTcuNTIyOCAyMiAxMiAyMkM2LjQ3NzE1IDIyIDIgMTcuNTIyOCAyIDEyQzIgNi40NzcxNSA2LjQ3NzE1IDIgMTIgMkMxNy41MjI4IDIgMjIgNi40NzcxNSAyMiAxMloiIGZpbGw9IiNDNzExMTEiLz4KPHBhdGggZD0iTTIgMTIuOTk5OUMyIDE3LjUyMjcgNi40NzcxNCAyMS45OTk5IDExLjk5OTkgMjEuOTk5OUwxMS45OTk5IDE1Ljk5OTlMMTcuOTk5OSAxNS45OTk5TDE3Ljk5OTkgOC45OTk5M0wxMS45OTk5IDguOTk5OTNMMTEuOTk5OSAyLjk5OTkzQzYuNDc3MTQgMi45OTk5MyAyIDYuNDc3MDcgMiAxMC45OTk5VjEyLjk5OTlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMkMxNC4wNTc0IDIgMTYuMDIzNCAyLjYzNDcxIDE3LjY3NjcgMy43MzUwNEwxMS45OTk5IDguOTk5OTNMMTEuOTk5OSAyQzEyIDIgMTIgMiAxMiAyWiIgZmlsbD0iIzIzOEEzOCIvPgo8cGF0aCBkPSJNMjEuOTk5OSAxMkMyMS45OTk5IDkuOTQyNTggMjEuMzY1MiA3Ljk3NjU5IDIwLjI2NDkgNi4zMjMyN0wxNS45OTk5IDkuOTk5OTNMMjEuOTk5OSAxNS45OTk5QzIxLjk5OTkgMTQuOTQyNiAyMS45OTk5IDEzLjk0MjYgMjEuOTk5OSAxMloiIGZpbGw9IiNDNzExMTEiLz4KPC9zdmc+" alt="AR"> العربية
+        </button>
+        <button class="lang-btn" data-lang="en">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0tMS4xOTIwOWUtMDYgMEgyNFYyLjY2NjY3SDBWMHpNLTkuNjA2NjllMDcgOS4zMzMzM0gyNFYxMkgwVjkuMzMzMzNaTTAgMTYuNjY2N0gyNFYyMEgwVjE2LjY2NjdaIiBmaWxsPSIjQ0UxMjM0Ii8+CjxyZWN0IHg9IjcuMzMzMzMiIHk9IjAiIHdpZHRoPSIyIiBoZWlnaHQ9IjI0IiBmaWxsPSIjQ0UxMjM0Ii8+CjxyZWN0IHg9IjAiIHk9IjcuMzMzMzMiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyIiBmaWxsPSIjQ0UxMjM0Ii8+CjxyZWN0IHg9IjkuMzMzMzMiIHk9IjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjI0IiBmaWxsPSIjMDAyNDdGIi8+CjxyZWN0IHg9IjAiIHk9IjkuMzMzMzMiIHdpZHRoPSIyNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDAyNDdGIi8+CjxyZWN0IHg9IjEwLjY2NjciIHk9IjAiIHdpZHRoPSIyIiBoZWlnaHQ9IjI0IiBmaWxsPSJ3aGl0ZSIvPgo8cmVjdCB4PSIwIiB5PSIxMC42NjY3IiB3aWR0aD0iMjQiIGhlaWdodD0iMiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="EN"> English
+        </button>
+        <button class="lang-btn" data-lang="ru">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEgMTEuOTk5OVY3Ljk5OTkzSDIzVjExLjk5OTlIMVoiIGZpbGw9IiNEMzMzMzYiLz4KPHBhdGggZD0iTTEgMTUuOTk5OVYxOS45OTk5SDIzVjE1Ljk5OTlIMVoiIGZpbGw9IiMyMzZCMjAiLz4KPC9zdmc+" alt="RU"> Русский
+        </button>
+    </div>
+
+    <!-- Навигационное меню -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Radko-Farm</h1>
+                    <p class="location" data-lang="ar">صيدلية رادكو فارم - العشرين، مصر</p>
+                    <p class="location" data-lang="en" style="display:none;">Radko-Farm Pharmacy - El-Ashryn, Egypt</p>
+                    <p class="location" data-lang="ru" style="display:none;">Аптека Radko-Farm - Эль-Ашрин, Египет</p>
+                </div>
+            </div>
+
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span data-lang="ar">الرئيسية</span>
+                    <span data-lang="en" style="display:none;">Home</span>
+                    <span data-lang="ru" style="display:none;">Главная</span>
+                </a>
+                <a href="#products" class="nav-link">
+                    <i class="fas fa-capsules"></i>
+                    <span data-lang="ar">الأدوية</span>
+                    <span data-lang="en" style="display:none;">Products</span>
+                    <span data-lang="ru" style="display:none;">Препараты</span>
+                </a>
+                <a href="#ai-consultant" class="nav-link">
+                    <i class="fas fa-robot"></i>
+                    <span data-lang="ar">المستشار الذكي</span>
+                    <span data-lang="en" style="display:none;">AI Consultant</span>
+                    <span data-lang="ru" style="display:none;">AI Консультант</span>
+                </a>
+                <a href="#reviews" class="nav-link">
+                    <i class="fas fa-star"></i>
+                    <span data-lang="ar">التقييمات</span>
+                    <span data-lang="en" style="display:none;">Reviews</span>
+                    <span data-lang="ru" style="display:none;">Отзывы</span>
+                </a>
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-lang="ar">معلومات عنا</span>
+                    <span data-lang="en" style="display:none;">About Us</span>
+                    <span data-lang="ru" style="display:none;">О нас</span>
+                </a>
+                <a href="#contact" class="nav-link">
+                    <i class="fas fa-address-book"></i>
+                    <span data-lang="ar">اتصل بنا</span>
+                    <span data-lang="en" style="display:none;">Contact</span>
+                    <span data-lang="ru" style="display:none;">Контакты</span>
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span data-lang="ar">الأكثر تطوراً في مصر</span>
+                <span data-lang="en" style="display:none;">Most Advanced in Egypt</span>
+                <span data-lang="ru" style="display:none">Самый продвинутый в Египте</span>
+            </div>
+            <h2 class="hero-title">
+                <span data-lang="ar">صيدلية المستقبل في العشرين</span>
+                <span data-lang="en" style="display:none">Future Pharmacy in El-Ashryn</span>
+                <span data-lang="ru" style="display:none">Аптека будущего в Эль-Ашрин</span>
+            </h2>
+            <p class="hero-subtitle">
+                <span data-lang="ar">أول صيدلية في مصر مزودة بمستشار ذكي ورصد رقمي للعلاج</span>
+                <span data-lang="en" style="display:none">First pharmacy in Egypt with AI consultant and digital treatment monitoring</span>
+                <span data-lang="ru" style="display:none">Первая в Египте аптека с AI-консультантом и цифровым мониторингом лечения</span>
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3>1500+</h3>
+                    <p data-lang="ar">منتج طبي</p>
+                    <p data-lang="en" style="display:none">Medical Products</p>
+                    <p data-lang="ru" style="display:none">Медицинских товаров</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p data-lang="ar">استشارات</p>
+                    <p data-lang="en" style="display:none">Consultations</p>
+                    <p data-lang="ru" style="display:none">Консультации</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5000+</h3>
+                    <p data-lang="ar">عميل راضٍ</p>
+                    <p data-lang="en" style="display:none">Satisfied Clients</p>
+                    <p data-lang="ru" style="display:none">Довольных клиентов</p>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#products" class="btn-primary">
+                    <span data-lang="ar">تصفح المنتجات</span>
+                    <span data-lang="en" style="display:none">Browse Products</span>
+                    <span data-lang="ru" style="display:none">Каталог товаров</span>
+                </a>
+                <a href="#ai-consultant" class="btn-secondary">
+                    <i class="fas fa-robot"></i>
+                    <span data-lang="ar">اسأل المستشار الذكي</span>
+                    <span data-lang="en" style="display:none">Ask AI Consultant</span>
+                    <span data-lang="ru" style="display:none">Спросить AI</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="floating-elements">
+                <div class="pill-element"></div>
+                <div class="pill-element"></div>
+                <div class="pill-element"></div>
+                <div class="dna-helix"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Информация о владельце -->
+    <section class="owner-section">
+        <div class="container">
+            <div class="owner-card">
+                <div class="owner-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="owner-info">
+                    <h3 data-lang="ar">مالك الصيدلية</h3>
+                    <h3 data-lang="en" style="display:none">Pharmacy Owner</h3>
+                    <h3 data-lang="ru" style="display:none">Владелец аптеки</h3>
+                    
+                    <h2>رائد محمود خيري أحمد</h2>
+                    <p class="owner-name-en">Raed Mahmoud Kheiry Ahmed</p>
+                    
+                    <div class="owner-contact">
+                        <p><i class="fas fa-phone"></i> +20 127 592 9754</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 
+                            <span data-lang="ar">عمارة حفرالباطن ع ٥٠٢، الحمام، محافظة مطروح، مصر</span>
+                            <span data-lang="en" style="display:none">Hafar Al-Batin Building, Apartment 502, El-Hamam, Matrouh Governorate, Egypt</span>
+                            <span data-lang="ru" style="display:none">Здание Хафар Аль-Батин, кв. 502, Эль-Хамам, провинция Матрух, Египет</span>
+                        </p>
+                        <p><i class="fas fa-id-card"></i> JT5179743</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция продуктов -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span data-lang="ar">منتجاتنا الطبية</span>
+                    <span data-lang="en" style="display:none">Our Medical Products</span>
+                    <span data-lang="ru" style="display:none">Наши медицинские товары</span>
+                </h2>
+                <p>
+                    <span data-lang="ar">أفضل الأدوية والعقاقير بجودة عالية</span>
+                    <span data-lang="en" style="display:none">Best medicines and drugs with high quality</span>
+                    <span data-lang="ru" style="display:none">Лучшие лекарства и препараты высокого качества</span>
+                </p>
+            </div>
+
+            <div class="products-filter">
+                <button class="filter-btn active" data-category="all">
+                    <span data-lang="ar">الكل</span>
+                    <span data-lang="en" style="display:none">All</span>
+                    <span data-lang="ru" style="display:none">Все</span>
+                </button>
+                <button class="filter-btn" data-category="antibiotics">
+                    <span data-lang="ar">المضادات الحيوية</span>
+                    <span data-lang="en" style="display:none">Antibiotics</span>
+                    <span data-lang="ru" style="display:none">Антибиотики</span>
+                </button>
+                <button class="filter-btn" data-category="painkillers">
+                    <span data-lang="ar">مسكنات الألم</span>
+                    <span data-lang="en" style="display:none">Painkillers</span>
+                    <span data-lang="ru" style="display:none">Обезболивающие</span>
+                </button>
+                <button class="filter-btn" data-category="vitamins">
+                    <span data-lang="ar">فيتامينات</span>
+                    <span data-lang="en" style="display:none">Vitamins</span>
+                    <span data-lang="ru" style="display:none">Витамины</span>
+                </button>
+                <button class="filter-btn" data-category="chronic">
+                    <span data-lang="ar">أمراض مزمنة</span>
+                    <span data-lang="en" style="display:none">Chronic Diseases</span>
+                    <span data-lang="ru" style="display:none">Хронические болезни</span>
+                </button>
+            </div>
+
+            <div class="products-grid" id="products-container">
+                <!-- Продукты будут загружены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Консультант -->
+    <section id="ai-consultant" class="ai-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span data-lang="ar">المستشار الذكي Radko AI</span>
+                    <span data-lang="en" style="display:none">Radko AI Consultant</span>
+                    <span data-lang="ru" style="display:none">AI Консультант Radko</span>
+                </h2>
+                <p>
+                    <span data-lang="ar">استشارات طبية ذكية مدعومة بتقنيات الذكاء الاصطناعي المتقدمة</span>
+                    <span data-lang="en" style="display:none">Smart medical consultations powered by advanced AI technologies</span>
+                    <span data-lang="ru" style="display:none">Умные медицинские консультации на основе передовых AI технологий</span>
+                </p>
+            </div>
+
+            <div class="ai-container">
+                <div class="ai-avatar">
+                    <div class="ai-avatar-image">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="ai-status">
+                        <span class="status-dot online"></span>
+                        <span data-lang="ar">متصل الآن</span>
+                        <span data-lang="en" style="display:none">Online now</span>
+                        <span data-lang="ru" style="display:none">В сети</span>
+                    </div>
+                </div>
+
+                <div class="ai-chat">
+                    <div class="chat-header">
+                        <h3>DeepSeek AI Assistant</h3>
+                        <p>
+                            <span data-lang="ar">المساعد الطبي الذكي المدعوم من DeepSeek</span>
+                            <span data-lang="en" style="display:none">Smart Medical Assistant powered by DeepSeek</span>
+                            <span data-lang="ru" style="display:none">Умный медицинский ассистент на базе DeepSeek</span>
+                        </p>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <span data-lang="ar">مرحباً! أنا DeepSeek، مساعدك الطبي الذكي. كيف يمكنني مساعدتك اليوم؟</span>
+                                <span data-lang="en" style="display:none">Hello! I'm DeepSeek, your smart medical assistant. How can I help you today?</span>
+                                <span data-lang="ru" style="display:none">Привет! Я DeepSeek, ваш умный медицинский помощник. Как я могу помочь вам сегодня?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-questions">
+                        <button class="quick-question" data-question="dosage">
+                            <span data-lang="ar">جرعة الدواء</span>
+                            <span data-lang="en" style="display:none">Medication Dosage</span>
+                            <span data-lang="ru" style="display:none">Дозировка лекарства</span>
+                        </button>
+                        <button class="quick-question" data-question="interaction">
+                            <span data-lang="ar">تفاعل الأدوية</span>
+                            <span data-lang="en" style="display:none">Drug Interaction</span>
+                            <span data-lang="ru" style="display:none">Взаимодействие лекарств</span>
+                        </button>
+                        <button class="quick-question" data-question="side_effects">
+                            <span data-lang="ar">آثار جانبية</span>
+                            <span data-lang="en" style="display:none">Side Effects</span>
+                            <span data-lang="ru" style="display:none">Побочные эффекты</span>
+                        </button>
+                    </div>
+
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="اكتب سؤالك هنا..." data-lang="ar">
+                        <input type="text" id="chat-input-en" placeholder="Type your question here..." data-lang="en" style="display:none">
+                        <input type="text" id="chat-input-ru" placeholder="Введите ваш вопрос здесь..." data-lang="ru" style="display:none">
+                        <button id="send-message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div class="ai-disclaimer">
+                        <p>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span data-lang="ar">ملاحظة: هذه استشارة أولية فقط. استشر طبيبك للتشخيص الدقيق.</span>
+                            <span data-lang="en" style="display:none">Note: This is preliminary consultation only. Consult your doctor for accurate diagnosis.</span>
+                            <span data-lang="ru" style="display:none">Примечание: Это только предварительная консультация. Обратитесь к врачу для точного диагноза.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция отзывов -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span data-lang="ar">آراء عملائنا</span>
+                    <span data-lang="en" style="display:none">Customer Reviews</span>
+                    <span data-lang="ru" style="display:none">Отзывы клиентов</span>
+                </h2>
+                <p>
+                    <span data-lang="ar">ما يقوله عملاؤنا الراضون عن خدماتنا</span>
+                    <span data-lang="en" style="display:none">What our satisfied customers say about our services</span>
+                    <span data-lang="ru" style="display:none">Что говорят наши довольные клиенты о наших услугах</span>
+                </p>
+            </div>
+
+            <div class="reviews-slider swiper">
+                <div class="swiper-wrapper">
+                    <div class="review-card swiper-slide">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ahmed" alt="Ahmed">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>أحمد محمد</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            "أفضل صيدلية في العشرين! المستشار الذكي ساعدني في معرفة الجرعة المناسبة. خدمة رائعة!"
+                        </p>
+                        <span class="review-date">٢٠ فبراير ٢٠٢٤</span>
+                    </div>
+
+                    <div class="review-card swiper-slide">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="Sarah">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>سارة خالد</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            "المستشار الذكي مفيد جداً! توفر جميع الأدوية وجميع العاملين محترفون."
+                        </p>
+                        <span class="review-date">١٥ يناير ٢٠٢٤</span>
+                    </div>
+
+                    <div class="review-card swiper-slide">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="John">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>John Smith</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            "Amazing pharmacy! The AI consultant helped me understand my medication. Very professional service!"
+                        </p>
+                        <span class="review-date">January 10, 2024</span>
+                    </div>
+
+                    <div class="review-card swiper-slide">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Elena" alt="Elena">
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>Елена Иванова</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            "Отличная аптека! Все лекарства в наличии, AI-консультант очень помог. Рекомендую!"
+                        </p>
+                        <span class="review-date">5 января 2024</span>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="add-review">
+                <h3>
+                    <span data-lang="ar">شاركنا رأيك</span>
+                    <span data-lang="en" style="display:none">Share Your Review</span>
+                    <span data-lang="ru" style="display:none">Поделитесь отзывом</span>
+                </h3>
+                <div class="review-form">
+                    <div class="rating-input">
+                        <span data-lang="ar">تقييمك:</span>
+                        <span data-lang="en" style="display:none">Your Rating:</span>
+                        <span data-lang="ru" style="display:none">Ваша оценка:</span>
+                        <div class="stars-input">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <textarea id="review-text" placeholder="اكتب مراجعتك هنا..." data-lang="ar"></textarea>
+                    <textarea id="review-text-en" placeholder="Write your review here..." data-lang="en" style="display:none"></textarea>
+                    <textarea id="review-text-ru" placeholder="Напишите ваш отзыв здесь..." data-lang="ru" style="display:none"></textarea>
+                    <button id="submit-review" class="btn-primary">
+                        <span data-lang="ar">إرسال المراجعة</span>
+                        <span data-lang="en" style="display:none">Submit Review</span>
+                        <span data-lang="ru" style="display:none">Отправить отзыв</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h3><i class="fas fa-pills"></i> Radko-Farm</h3>
+                        <p>
+                            <span data-lang="ar">صيدلية المستقبل في العشرين، مصر</span>
+                            <span data-lang="en" style="display:none">Future Pharmacy in El-Ashryn, Egypt</span>
+                            <span data-lang="ru" style="display:none">Аптека будущего в Эль-Ашрин, Египет</span>
+                        </p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span data-lang="ar">روابط سريعة</span>
+                        <span data-lang="en" style="display:none">Quick Links</span>
+                        <span data-lang="ru" style="display:none">Быстрые ссылки</span>
+                    </h4>
+                    <ul>
+                        <li><a href="#home">
+                            <span data-lang="ar">الرئيسية</span>
+                            <span data-lang="en" style="display:none">Home</span>
+                            <span data-lang="ru" style="display:none">Главная</span>
+                        </a></li>
+                        <li><a href="#products">
+                            <span data-lang="ar">الأدوية</span>
+                            <span data-lang="en" style="display:none">Products</span>
+                            <span data-lang="ru" style="display:none">Препараты</span>
+                        </a></li>
+                        <li><a href="#ai-consultant">
+                            <span data-lang="ar">المستشار الذكي</span>
+                            <span data-lang="en" style="display:none">AI Consultant</span>
+                            <span data-lang="ru" style="display:none">AI Консультант</span>
+                        </a></li>
+                        <li><a href="#about">
+                            <span data-lang="ar">معلومات عنا</span>
+                            <span data-lang="en" style="display:none">About Us</span>
+                            <span data-lang="ru" style="display:none">О нас</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span data-lang="ar">اتصل بنا</span>
+                        <span data-lang="en" style="display:none">Contact Us</span>
+                        <span data-lang="ru" style="display:none">Контакты</span>
+                    </h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 
+                            <span data-lang="ar">العشرين، مصر</span>
+                            <span data-lang="en" style="display:none">El-Ashryn, Egypt</span>
+                            <span data-lang="ru" style="display:none">Эль-Ашрин, Египет</span>
+                        </p>
+                        <p><i class="fas fa-phone"></i> +20 127 592 9754</p>
+                        <p><i class="fas fa-envelope"></i> info@radkofarm.com</p>
+                        <p><i class="fas fa-clock"></i> 
+                            <span data-lang="ar">٢٤ ساعة طوال الأسبوع</span>
+                            <span data-lang="en" style="display:none">24/7</span>
+                            <span data-lang="ru" style="display:none">24/7</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span data-lang="ar">النشرة الإخبارية</span>
+                        <span data-lang="en" style="display:none">Newsletter</span>
+                        <span data-lang="ru" style="display:none">Рассылка</span>
+                    </h4>
+                    <p>
+                        <span data-lang="ar">اشترك للحصول على آخر العروض والتحديثات</span>
+                        <span data-lang="en" style="display:none">Subscribe for latest offers and updates</span>
+                        <span data-lang="ru" style="display:none">Подпишитесь на последние предложения и обновления</span>
+                    </p>
+                    <div class="newsletter-form">
+                        <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" data-lang="ar">
+                        <input type="email" id="newsletter-email-en" placeholder="Your Email" data-lang="en" style="display:none">
+                        <input type="email" id="newsletter-email-ru" placeholder="Ваш Email" data-lang="ru" style="display:none">
+                        <button id="subscribe-btn">
+                            <span data-lang="ar">اشتراك</span>
+                            <span data-lang="en" style="display:none">Subscribe</span>
+                            <span data-lang="ru" style="display:none">Подписаться</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Radko-Farm Pharmacy. 
+                    <span data-lang="ar">جميع الحقوق محفوظة. صيدلية رادكو فارم - العشرين، مصر</span>
+                    <span data-lang="en" style="display:none">All rights reserved. Radko-Farm Pharmacy - El-Ashryn, Egypt</span>
+                    <span data-lang="ru" style="display:none">Все права защищены. Аптека Radko-Farm - Эль-Ашрин, Египет</span>
+                </p>
+                <p class="owner-info">
+                    <span data-lang="ar">المالك: رائد محمود خيري أحمد | الرخصة: JT5179743</span>
+                    <span data-lang="en" style="display:none">Owner: Raed Mahmoud Kheiry Ahmed | License: JT5179743</span>
+                    <span data-lang="ru" style="display:none">Владелец: Раед Махмуд Хейри Ахмед | Лицензия: JT5179743</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Корзина -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>
+                <span data-lang="ar">سلة المشتريات</span>
+                <span data-lang="en" style="display:none">Shopping Cart</span>
+                <span data-lang="ru" style="display:none">Корзина</span>
+            </h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Товары будут добавляться через JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span data-lang="ar">المجموع:</span>
+                <span data-lang="en" style="display:none">Total:</span>
+                <span data-lang="ru" style="display:none">Итого:</span>
+                <span class="total-price">0 ج.م</span>
+            </div>
+            <button class="checkout-btn">
+                <span data-lang="ar">إتمام الشراء</span>
+                <span data-lang="en" style="display:none">Checkout</span>
+                <span data-lang="ru" style="display:none">Оформить заказ</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Модальное окно продукта -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-product">
+                <!-- Контент будет загружен через JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

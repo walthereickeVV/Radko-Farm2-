@@ -1,0 +1,46 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name_ar": "أموكسيسيلين",
+      "name_en": "Amoxicillin",
+      "name_ru": "Амоксициллин",
+      "category": "antibiotics",
+      "description_ar": "مضاد حيوي واسع الطيف لعلاج الالتهابات البكتيرية",
+      "description_en": "Broad-spectrum antibiotic for treating bacterial infections",
+      "description_ru": "Антибиотик широкого спектра для лечения бактериальных инфекций",
+      "price": 85,
+      "image": "💊",
+      "dosage": "500mg",
+      "expiry": "2025-12-31"
+    },
+    {
+      "id": 2,
+      "name_ar": "باراسيتامول",
+      "name_en": "Paracetamol",
+      "name_ru": "Парацетамол",
+      "category": "painkillers",
+      "description_ar": "مسكن للألم وخافض للحرارة",
+      "description_en": "Pain reliever and fever reducer",
+      "description_ru": "Обезболивающее и жаропонижающее",
+      "price": 25,
+      "image": "💊",
+      "dosage": "500mg",
+      "expiry": "2025-06-30"
+    },
+    {
+      "id": 3,
+      "name_ar": "فيتامين سي",
+      "name_en": "Vitamin C",
+      "name_ru": "Витамин C",
+      "category": "vitamins",
+      "description_ar": "مكمل غذائي لتعزيز المناعة",
+      "description_en": "Dietary supplement for immune system support",
+      "description_ru": "Пищевая добавка для поддержки иммунной системы",
+      "price": 45,
+      "image": "💊",
+      "dosage": "1000mg",
+      "expiry": "2026-03-31"
+    }
+  ]
+}
